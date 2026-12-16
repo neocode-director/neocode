@@ -1,17 +1,30 @@
-# NeoCode
+# NeoCode — сайт
 
-Студія, що робить сайти та Telegram-боти під ключ.
+Односторінковий сайт студії NeoCode: інтро з анімованою назвою, послуги, демо бота, етапи роботи, ціни, питання та форма заявки.
 
-## Гілки
+## Файли
 
-| Гілка  | Що там |
-|--------|--------|
-| `main` | Загальний опис проєкту |
-| `site` | Сайт NeoCode (лендінг з формою заявок) |
-| `bot`  | Telegram-бот (з'явиться пізніше) |
+- `index.html` — весь сайт в одному файлі (HTML, CSS, JS)
+- `supabase/orders.sql` — таблиця заявок `orders` і правила доступу
 
-## Сервіси
+## Заявки
 
-- **Хостинг сайту:** Cloudflare Workers — `neocode.director-neocode.workers.dev`
-- **База даних:** Supabase, проєкт `neocode` (Frankfurt), таблиця `orders`
-- **Пошта:** director.neocode@gmail.com
+Форма надсилає заявки в Supabase (таблиця `orders`).
+Відвідувачі можуть лише **додавати** заявки — читати їх може тільки власник у панелі Supabase:
+**supabase.com → neocode → Table Editor → orders**.
+
+Адреса бази та публічний ключ (`SB_URL`, `SB_KEY`) записані в кінці `index.html`.
+Публічний (publishable) ключ можна тримати в коді — таблицю захищають правила RLS.
+Секретний ключ (`service_role` / `secret`) у код **не додавати**.
+
+## Хостинг
+
+Сайт розміщено на Cloudflare Workers (Worker `neocode`):
+https://neocode.director-neocode.workers.dev
+
+## Як змінити ціни, контакти, назву
+
+- Назва: константа `NAME` у скрипті + тексти `NeoCode` в HTML
+- Ціни: масив `prc` у скрипті
+- Варіанти бюджету: масив `opts`
+- Контакти: блок `.contacts` у секції `#order`
