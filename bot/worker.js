@@ -1,5 +1,5 @@
 // NeoCode Studio — Telegram-бот (Cloudflare Worker)
-// Секрети (Cloudflare → Worker neocode-bot → Settings → Variables and Secrets):
+// Секрети (Cloudflare → Worker neocodebot → Settings → Variables and Secrets):
 //   BOT_TOKEN   — токен від @BotFather (вставляє власник)
 //   BOT_SECRET  — спільний секрет із Supabase (private.config.bot_secret)
 //   TG_WH       — секрет вебхука Telegram

@@ -1,6 +1,6 @@
 # NeoCode Studio — Telegram-бот
 
-Cloudflare Worker `neocode-bot` → https://neocode-bot.director-neocode.workers.dev
+Cloudflare Worker `neocodebot` → https://neocodebot.director-neocode.workers.dev · Telegram: @neocode26_bot
 
 ## Що вміє
 
