@@ -487,6 +487,27 @@ footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
 .mlogo{background:none!important;box-shadow:none!important;border-radius:50%!important;filter:drop-shadow(0 0 8px #8b5cf6aa)}
 .mlogo svg{width:100%!important;height:100%!important;overflow:visible}
 @media(max-width:600px){.logo .wm{font-size:13px;letter-spacing:.24em;margin-right:-.24em}.logo i{width:36px;height:36px}}
+
+/* ---- живі картки послуг: всі 4 анімовані постійно ---- */
+@property --ca{syntax:'<angle>';inherits:false;initial-value:0deg}
+.grid4 .card{animation:cfloat 6s ease-in-out infinite}
+.grid4 .card:nth-child(2){animation-delay:-1.5s}.grid4 .card:nth-child(3){animation-delay:-3s}.grid4 .card:nth-child(4){animation-delay:-4.5s}
+@keyframes cfloat{50%{translate:0 -10px}}
+.grid4 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ca),transparent 0 62%,#7c3aed 76%,#c4b5fd 86%,#fff 89%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cspin 5s linear infinite;pointer-events:none;opacity:.9}
+.grid4 .card:nth-child(2)::after{animation-delay:-1.25s}.grid4 .card:nth-child(3)::after{animation-delay:-2.5s}.grid4 .card:nth-child(4)::after{animation-delay:-3.75s}
+@keyframes cspin{to{--ca:360deg}}
+.grid4 .card .ic{position:relative;animation:icp 3.2s ease-in-out infinite}
+.grid4 .card:nth-child(2) .ic{animation-delay:-.8s}.grid4 .card:nth-child(3) .ic{animation-delay:-1.6s}.grid4 .card:nth-child(4) .ic{animation-delay:-2.4s}
+@keyframes icp{50%{box-shadow:0 0 34px #8b5cf6cc,0 0 90px #8b5cf655;scale:1.07}}
+.grid4 .card .ic::after{content:"";position:absolute;inset:-6px;border-radius:21px;border:1.5px solid #a78bfa;opacity:0;animation:icring 3.2s ease-out infinite;animation-delay:inherit}
+@keyframes icring{0%{opacity:.8;scale:.85}70%,100%{opacity:0;scale:1.35}}
+.grid4 .card .ic svg{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.grid4 .card:hover .ic svg{transform:rotate(-12deg) scale(1.18)}
+.grid4 .card li::before{animation:dash 2.4s ease-in-out infinite}
+.grid4 .card li:nth-child(2)::before{animation-delay:.3s}.grid4 .card li:nth-child(3)::before{animation-delay:.6s}
+@keyframes dash{50%{width:16px;box-shadow:0 0 14px var(--or2)}}
+.grid4 .card:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.grid4 .card,.grid4 .card::after,.grid4 .card .ic,.grid4 .card .ic::after,.grid4 .card li::before{animation:none}}
 </style>
 <script>
 {
@@ -588,6 +609,9 @@ if(fine)document.querySelectorAll('.card,.pr').forEach(c=>{
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`rotateX(${(.5-y/r.height)*10}deg) rotateY(${(x/r.width-.5)*12}deg) translateY(-6px)`});
  c.addEventListener('pointerleave',()=>c.style.transform='')});
 
+
+/* прибрати затримку появи, щоб наведення на всі картки реагувало одразу */
+document.querySelectorAll('.card.rv,.pr.rv').forEach(c=>{const f=()=>{if(c.classList.contains('in'))setTimeout(()=>c.style.transitionDelay='0s',900);else setTimeout(f,400)};f()});
 /* magnetic buttons */
 if(fine)document.querySelectorAll('.btn').forEach(b=>{
  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
