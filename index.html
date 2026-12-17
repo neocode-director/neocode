@@ -12,7 +12,7 @@
 :root{color-scheme:dark;--bg:#060608;--bg2:#0e0e12;--line:#ffffff14;--ink:#f6f2ec;--mute:#9d978f;--or:#ff6b1a;--or2:#ffb27a;--or3:#ff3d00;--grad:linear-gradient(135deg,#ffb27a,#ff6b1a 45%,#ff3d00);--glow:0 0 30px #ff6b1a88,0 0 80px #ff6b1a33;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px;overflow-x:clip;-webkit-text-size-adjust:100%}
-.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
 @media (hover:none),(pointer:coarse){.fx{display:none}}
 a,button,summary,label{-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -46,7 +46,7 @@ section{padding:110px 0;position:relative}
 </style>
 </head>
 <body class="pre io">
-<div class="fx"><div id="cur"></div></div><div class="sweep" id="sweep"></div>
+<div class="fx"><div id="cur"></div><div class="cring" id="cring"></div></div><div class="sweep" id="sweep"></div>
 
 <style>
 nav{position:fixed;top:14px;left:0;right:0;z-index:50;transition:opacity .6s,transform .6s var(--ease)}
@@ -95,7 +95,7 @@ body.io{overflow:hidden}
 </style>
 <div class="intro" id="intro"><div class="stick" id="stick">
   <div class="floor"></div><div class="horizon"></div><div class="beam"></div>
-  <h1 class="name" id="name" aria-label="NeoCode"></h1>
+  <div class="brand" id="brand"><i class="blogo" id="blogo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i><h1 class="name" id="name" aria-label="NeoCode"></h1></div>
   <div id="tiles"></div>
   <button class="skip" id="skip" type="button">Пропустити ⏭</button>
 </div></div>
@@ -133,7 +133,6 @@ body.io{overflow:hidden}
 <main class="panel">
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <div class="pill glass hx"><b></b>Приймаємо нові проєкти</div>
     <h2 class="split" data-g="2">Сайти та Telegram-боти, що приносять замовлення</h2>
     <p class="lead hx">Робимо яскраві сайти з анімаціями і ботів, які самі приймають заявки, оплати й відповідають клієнтам 24/7. Від ідеї до запуску — під ключ.</p>
     <div class="cta hx"><a class="btn main" href="#order">Обговорити проєкт <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost glass" href="#bot">Подивитись бота</a></div>
@@ -142,8 +141,6 @@ body.io{overflow:hidden}
     <div class="ring r2" id="r2"></div>
     <div class="ring r1" id="r1"></div>
     <div class="core"></div>
-    <div class="tag glass t1" style="left:-2%;top:14%">✓ Нова заявка <em>+1</em></div>
-    <div class="tag glass t2" style="right:-2%;bottom:12%;animation-delay:-2.5s">Бот онлайн <em>24/7</em></div>
   </div>
 </div></header>
 
@@ -387,6 +384,38 @@ summary{font-size:16px;padding:18px 54px 18px 18px}.fq p{padding:0 18px 18px}
 footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
 }
 </style>
+<style>
+.brand{position:relative;z-index:2;display:flex;align-items:center;font:700 clamp(50px,12vw,190px)/1 Unbounded,sans-serif;margin-top:-8vh}
+.brand .name{font-size:1em;margin:0 0 0 .22em;transition:margin .5s var(--ease)}
+.brand.solo .name{margin-left:0}
+.blogo{flex:none;position:relative;width:.92em;height:.92em;border-radius:.27em;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 40px #ff6b1aaa,0 0 120px #ff6b1a55;animation:lin 1.1s .15s var(--ease) both;transition:transform .7s cubic-bezier(.3,1.6,.5,1),box-shadow .7s}
+.blogo svg{width:.5em;height:.5em;display:block}
+.blogo.gulp{transform:scale(1.15)}
+.blogo.big{transform:scale(1.7);box-shadow:0 0 60px #ff6b1a,0 0 220px #ff6b1aaa}
+.blogo::after{content:"";position:absolute;inset:-4%;border-radius:inherit;border:2px solid var(--or2);opacity:0;pointer-events:none}
+.blogo.big::after{animation:burst 1.1s var(--ease)}
+@keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.name span.suck{transform:translateX(var(--dx)) scale(.04) rotate(-30deg);opacity:0;filter:blur(6px);transition:transform .5s cubic-bezier(.6,0,.9,.4),opacity .5s cubic-bezier(.7,0,1,.5),filter .5s,max-width .5s cubic-bezier(.6,0,.2,1)}
+.name span.suck.col{max-width:0}
+@media(min-width:901px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.hero h2{font-size:clamp(30px,4.3vw,62px);text-wrap:balance}
+.sw{white-space:nowrap}
+.cring{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1.5px solid #ff8a3dcc;box-shadow:0 0 18px #ff6b1a55,inset 0 0 12px #ff6b1a33;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s,opacity .3s;will-change:transform}
+.cring.on{opacity:1}
+.cring.hov{width:80px;height:80px;margin:-40px 0 0 -40px;background:#ff6b1a1c;border-color:var(--or2)}
+.cring.down{width:30px;height:30px;margin:-15px 0 0 -15px;background:#ff6b1a55}
+.core{cursor:pointer;translate:calc(var(--mx,0)*26px) calc(var(--my,0)*26px)}
+.r1{translate:calc(var(--mx,0)*12px) calc(var(--my,0)*12px)}
+.r2{translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-8px)}
+.core.pop{animation:pop2 .6s var(--ease)}
+@keyframes pop2{40%{transform:scale(.86)}70%{transform:scale(1.12)}}
+.spark{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--or2);box-shadow:0 0 12px var(--or);pointer-events:none}
+@media(min-width:601px) and (max-width:900px){.hero h2{font-size:5.6vw}}
+@media(max-width:600px){
+.brand{font-size:13vw;margin-top:-6vh}
+.hero h2{font-size:7.2vw;letter-spacing:-.02em}
+}
+</style>
 <script>
 {
 const NAME='NeoCode';
@@ -406,7 +435,7 @@ const I={
 
 /* intro */
 const nm=$('name');
-nm.innerHTML=[...NAME].map((c,i)=>`<span style="animation-delay:${.35+i*.07}s">${c}</span>`).join('')+'<b class="caret"></b>';
+nm.innerHTML=[...NAME].map((c,i)=>`<span style="animation-delay:${.45+i*.07}s">${c}</span>`).join('');
 const ls=[...nm.querySelectorAll('span')];
 const tl=[['tg',8,18,-8,0,8,15],['A',16,62,6,1,12,64],['code',80,14,8,0,76,11],['bolt',86,58,-6,1,80,60],['cart',28,80,-4,0,26,80],['M',70,82,10,0,66,83],['AI',4,40,4,0,40,24],['chart',92,34,-10,0,84,26]];
 $('tiles').innerHTML=tl.map(([k,x,y,r,hot,mx,my],i)=>`<div class="tile glass${hot?' hot':''}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--r:${r}deg;rotate:${r}deg;animation-delay:${-i*.8}s,${.8+i*.08}s" data-d="${(i%3+1)*.6}">${I[k]||k}</div>`).join('');
@@ -492,10 +521,29 @@ if(fine)document.querySelectorAll('.btn').forEach(b=>{
  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
  b.addEventListener('pointerleave',()=>b.style.transform='')});
 
+/* інтерактив: кружок за курсором, паралакс планети, клік по сфері */
+const cring=$('cring'),orbit=document.querySelector('.orbit'),core=document.querySelector('.core');
+let rx=innerWidth/2,ry=innerHeight/2;
+if(fine){
+ addEventListener('pointermove',e=>{if(e.clientX>2||e.clientY>2)cring.classList.add('on')});
+ document.documentElement.addEventListener('mouseleave',()=>cring.classList.remove('on'));
+ document.addEventListener('pointerover',e=>cring.classList.toggle('hov',!!e.target.closest('a,button,summary,label,.card,.ddb,.ddl li,.core,.feat div,.pr')));
+ addEventListener('pointerdown',()=>cring.classList.add('down'));
+ addEventListener('pointerup',()=>cring.classList.remove('down'));
+}
+core.addEventListener('click',()=>{
+ core.classList.remove('pop');void core.offsetWidth;core.classList.add('pop');
+ for(let i=0;i<14;i++){const sp=document.createElement('i');sp.className='spark';orbit.appendChild(sp);
+  const a=Math.random()*Math.PI*2,d=120+Math.random()*120;
+  const an=sp.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.2,.8,.2,1)'});
+  an.onfinish=()=>sp.remove()}
+});
 /* cursor glow + parallax tiles */
 const cur=$('cur');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
 const loop=()=>{cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cur.style.left=cx+'px';cur.style.top=cy+'px';
+ rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cring.style.transform=`translate(${rx}px,${ry}px)`;
+ {const r=orbit.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){orbit.style.setProperty('--mx',((cx-(r.left+r.width/2))/r.width).toFixed(3));orbit.style.setProperty('--my',((cy-(r.top+r.height/2))/r.height).toFixed(3))}}
  const dx=(cx/innerWidth-.5),dy=(cy/innerHeight-.5);
  tiles.forEach(t=>{const d=+t.dataset.d;t.style.translate=`${-dx*40*d}px ${-dy*40*d}px`});
  requestAnimationFrame(loop)};
@@ -547,10 +595,24 @@ const finish=()=>{intro.classList.add('done');document.body.classList.remove('io
  if(rm||location.hash)skipped=true;
  ['wheel','touchstart','keydown'].forEach(x=>addEventListener(x,skip,{passive:true,once:true}));
  $('skip').addEventListener('click',skip);
- await wait(3000);
- for(let i=ls.length-1;i>=0;i--){ls[i].classList.add('gone');if(i===ls.length-2)$('tiles').classList.add('tiles-out');await wait(140)}
- if(skipped){ls.forEach(l=>l.classList.add('gone'));$('tiles').classList.add('tiles-out')}
+ await wait(2700);
+ const bl=$('blogo'),brand=$('brand');
+ $('tiles').classList.add('tiles-out');
+ ls.forEach(l=>l.style.animation='none');bl.style.animation='none';
+ for(let i=0;i<ls.length;i++){
+  const lr=bl.getBoundingClientRect(),r=ls[i].getBoundingClientRect();
+  ls[i].style.setProperty('--dx',(lr.left+lr.width/2-(r.left+r.width/2))+'px');
+  ls[i].classList.add('suck');
+  if(!skipped)setTimeout(()=>{bl.classList.add('gulp');setTimeout(()=>bl.classList.remove('gulp'),140)},420);
+  await wait(130);
+ }
+ await wait(420);
+ ls.forEach(l=>l.classList.add('col'));
+ brand.classList.add('solo');
+ await wait(500);
  await wait(450);
+ bl.classList.add('big');
+ await wait(1000);
  stick.classList.add('away');
  document.body.classList.remove('io');
  setTimeout(showHero,skipped?0:550);
