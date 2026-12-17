@@ -46,7 +46,7 @@ section{padding:110px 0;position:relative}
 </style>
 </head>
 <body class="pre io">
-<div class="fx"><div id="cur"></div><div class="cring" id="cring"></div></div><div class="sweep" id="sweep"></div>
+<div id="fly" aria-hidden="true"></div><div id="prog"></div><div class="fx"><div id="cur"></div><div class="cring" id="cring"></div></div><div class="sweep" id="sweep"></div>
 
 <style>
 nav{position:fixed;top:14px;left:0;right:0;z-index:50;transition:opacity .6s,transform .6s var(--ease)}
@@ -131,6 +131,7 @@ body.io{overflow:hidden}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:400px}}
 </style>
 <main class="panel">
+<canvas id="bgfx" aria-hidden="true"></canvas>
 <header class="hero" id="top"><div class="wrap">
   <div>
     <h2 class="split" data-g="2">Сайти та Telegram-боти, що приносять замовлення</h2>
@@ -416,6 +417,23 @@ footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
 .hero h2{font-size:7.2vw;letter-spacing:-.02em}
 }
 </style>
+<style>
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.panel>:not(#bgfx){position:relative;z-index:1}
+#fly{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.plane{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px;filter:drop-shadow(0 0 10px #ff6b1aaa);will-change:transform}
+.trl{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--or2);box-shadow:0 0 8px var(--or);animation:trl 1.4s forwards}
+@keyframes trl{to{opacity:0;transform:scale(.2)}}
+.comet{position:absolute;width:170px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#ffb27a 30%,transparent);filter:drop-shadow(0 0 6px #ff6b1a);animation:comet 1.2s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes comet{0%{transform:translate(0,0) rotate(-30deg);opacity:0}12%{opacity:1}100%{transform:translate(-950px,548px) rotate(-30deg);opacity:0}}
+.burst{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--or2);box-shadow:0 0 10px var(--or)}
+.ring2{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--or2);animation:ring2 .7s var(--ease) forwards}
+@keyframes ring2{to{transform:scale(5);opacity:0}}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);box-shadow:0 0 12px var(--or);z-index:70;pointer-events:none}
+.step.on .n{animation:npulse 2.4s ease-in-out infinite}
+@keyframes npulse{50%{box-shadow:0 0 30px #ff6b1acc,0 0 80px #ff6b1a55}}
+.marq{transition:transform .25s}
+</style>
 <script>
 {
 const NAME='NeoCode';
@@ -512,7 +530,7 @@ document.querySelectorAll('.rv,.split:not(.hero .split),.big').forEach(el=>ob.ob
 
 /* card tilt + spotlight (лише миша) */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(fine)document.querySelectorAll('.card').forEach(c=>{
+if(fine)document.querySelectorAll('.card,.pr').forEach(c=>{
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`rotateX(${(.5-y/r.height)*10}deg) rotateY(${(x/r.width-.5)*12}deg) translateY(-6px)`});
  c.addEventListener('pointerleave',()=>c.style.transform='')});
 
@@ -630,6 +648,76 @@ const upd=()=>{tick=false;
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd);
 upd();
+
+/* ===== жива сцена: частинки, іскри, літачки, комети, кліки ===== */
+{
+ const cv=document.getElementById('bgfx'),g=cv.getContext('2d'),fly=document.getElementById('fly'),prog=document.getElementById('prog');
+ const mob=!matchMedia('(hover:hover) and (pointer:fine)').matches;
+ let W=0,H=0,DPR=1,px=-999,py=-999,lastY=scrollY,vel=0;
+ const N=mob?34:80,P=[],E=[];
+ const size=()=>{DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)};
+ size();addEventListener('resize',size);
+ for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:-.08-Math.random()*.3,r:.6+Math.random()*2.2,d:.3+Math.random()*.9,w:Math.random()<.12});
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!mob&&!rm){for(let k=0;k<2;k++)E.push({x:px,y:py,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4-.4,l:1,r:1+Math.random()*2})}},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{px=py=-999});
+ addEventListener('scroll',()=>{const y=scrollY,d=y-lastY;lastY=y;vel=d;for(const p of P)p.y-=d*p.d*.35;
+  const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?y/max:0})`;},{passive:true});
+ const marq=document.querySelector('.marq');let sk=0;
+ const draw=()=>{
+  requestAnimationFrame(draw);
+  if(document.hidden)return;
+  sk+=(Math.max(-12,Math.min(12,vel*.4))-sk)*.12;vel*=.85;if(marq)marq.style.transform=`skewX(${(-sk).toFixed(2)}deg)`;
+  g.clearRect(0,0,W,H);
+  const near=[];
+  for(const p of P){
+   p.x+=p.vx;p.y+=p.vy;
+   const dx=p.x-px,dy=p.y-py,dd=dx*dx+dy*dy;
+   if(dd<150*150){const d=Math.sqrt(dd)||1,f=(150-d)/150*1.6;p.x+=dx/d*f;p.y+=dy/d*f;near.push(p)}
+   if(p.y<-20){p.y=H+20;p.x=Math.random()*W}else if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+   if(p.x<-20)p.x=W+20;else if(p.x>W+20)p.x=-20;
+   const tw=.55+.45*Math.sin(performance.now()/700+p.x);
+   g.beginPath();g.arc(p.x,p.y,p.r*3.2,0,7);g.fillStyle=`rgba(255,107,26,${.07*tw})`;g.fill();
+   g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fillStyle=p.w?`rgba(255,255,255,${.75*tw})`:`rgba(255,178,122,${.8*tw})`;g.fill();
+  }
+  for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){const a=near[i],b=near[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<130){g.strokeStyle=`rgba(255,138,61,${(1-d/130)*.45})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+  for(const p of near){g.strokeStyle='rgba(255,178,122,.18)';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(px,py);g.stroke()}
+  for(let i=E.length-1;i>=0;i--){const e=E[i];e.x+=e.vx;e.y+=e.vy;e.vy+=.03;e.l-=.025;if(e.l<=0){E.splice(i,1);continue}
+   g.beginPath();g.arc(e.x,e.y,e.r*e.l,0,7);g.fillStyle=`rgba(255,${120+Math.round(100*e.l)},40,${e.l})`;g.fill()}
+  if(E.length>160)E.splice(0,E.length-160);
+ };
+ if(!rm)draw();
+
+ const live=()=>!document.body.classList.contains('io')&&!document.hidden;
+ const PLANE='<svg viewBox="0 0 24 24"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2a8"/><stop offset=".5" stop-color="#ff6b1a"/><stop offset="1" stop-color="#ff3d00"/></linearGradient></defs><path fill="url(#pg)" d="M21.9 4.3l-3 14.2c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.1 13.5 2.6 12c-1-.3-1-1 .2-1.5l17.7-6.8c.8-.3 1.6.2 1.4 1.6z"/></svg>';
+ const plane=()=>{
+  if(!live())return;
+  const el=document.createElement('div');el.className='plane';el.innerHTML=PLANE;fly.appendChild(el);
+  const ltr=Math.random()<.6,y0=H*(.15+Math.random()*.6),y3=H*(.1+Math.random()*.7);
+  const P0=[ltr?-60:W+60,y0],P3=[ltr?W+60:-60,y3],P1=[W*(ltr?.3:.7),y0+(Math.random()-.5)*H*.9],P2=[W*(ltr?.7:.3),y3+(Math.random()-.5)*H*.9];
+  const bz=(t,i)=>{const u=1-t;return u*u*u*P0[i]+3*u*u*t*P1[i]+3*u*t*t*P2[i]+t*t*t*P3[i]};
+  const dur=3800+Math.random()*1800,t0=performance.now();let lastTrail=0,ox=P0[0],oy=P0[1];
+  const step=now=>{const t=Math.min((now-t0)/dur,1),e=t<.5?2*t*t:1-(-2*t+2)**2/2;const x=bz(e,0),y=bz(e,1);
+   const a=Math.atan2(y-oy,x-ox)*180/Math.PI+45;ox=x;oy=y;
+   el.style.transform=`translate(${x}px,${y}px) rotate(${a}deg)`;
+   if(now-lastTrail>45){lastTrail=now;const d=document.createElement('i');d.className='trl';d.style.left=x+'px';d.style.top=y+'px';fly.appendChild(d);setTimeout(()=>d.remove(),1400)}
+   if(t<1)requestAnimationFrame(step);else el.remove()};
+  requestAnimationFrame(step);
+ };
+ const comet=()=>{if(!live())return;const c=document.createElement('i');c.className='comet';c.style.left=(W*.45+Math.random()*W*.6)+'px';c.style.top=(-20+Math.random()*H*.35)+'px';fly.appendChild(c);setTimeout(()=>c.remove(),1300)};
+ if(!rm){
+  const loopP=()=>{plane();setTimeout(loopP,9000+Math.random()*7000)};setTimeout(loopP,6500);
+  const loopC=()=>{comet();setTimeout(loopC,5000+Math.random()*6000)};setTimeout(loopC,8000);
+ }
+ addEventListener('pointerdown',e=>{
+  if(rm||e.target.closest('input,textarea,select,.ddl'))return;
+  const r=document.createElement('i');r.className='ring2';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';fly.appendChild(r);setTimeout(()=>r.remove(),700);
+  for(let i=0;i<12;i++){const b=document.createElement('i');b.className='burst';b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';fly.appendChild(b);
+   const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+   b.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+20}px) scale(.1)`,opacity:0}],{duration:600+Math.random()*400,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>b.remove()}
+ });
+}
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
