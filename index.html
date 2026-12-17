@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060608">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Cdefs%3E%3ClinearGradient id="r" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23ff6b1a" stop-opacity=".15"/%3E%3Cstop offset=".8" stop-color="%23ffc49a"/%3E%3Cstop offset="1" stop-color="%23fff"/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx="24" cy="24" r="23" fill="%230a0508"/%3E%3Ccircle cx="24" cy="24" r="15" fill="%23040205" stroke="url%28%23r%29" stroke-width="3"/%3E%3Cpath d="M20.4 19l-5 5 5 5M27.6 19l5 5-5 5" fill="none" stroke="%23ff8a3d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E">
 <title>NeoCode — сайти та Telegram-боти</title>
 <meta name="claude:search" content="Односторінковий сайт студії, що робить сайти та Telegram-боти під ключ. Починається з великої назви, яка стирається при прокрутці, після чого нова сторінка наїжджає на стару. Темний фон з помаранчевим світінням, сіткою та скляними плитками, демо чат-бота, послуги, етапи, ціни, питання і форма замовлення. Схоже на лендінг веб-агенції.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +47,23 @@ section{padding:110px 0;position:relative}
 </style>
 </head>
 <body class="pre io">
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="ncRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b1a" stop-opacity=".1"/><stop offset=".5" stop-color="#ff7a2b" stop-opacity=".55"/><stop offset=".82" stop-color="#ffc49a"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="ncOrb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb27a" stop-opacity=".2"/><stop offset=".5" stop-color="#ffd9bd"/><stop offset="1" stop-color="#ffb27a" stop-opacity=".2"/></linearGradient>
+<radialGradient id="ncCore" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#22101a"/><stop offset="1" stop-color="#040205"/></radialGradient>
+<radialGradient id="ncHalo" cx=".5" cy=".64" r=".5"><stop offset="0" stop-color="#ff6b1a" stop-opacity=".6"/><stop offset=".55" stop-color="#ff6b1a" stop-opacity=".16"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></radialGradient>
+<filter id="ncBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.5"/></filter>
+<symbol id="ncMark" viewBox="0 0 48 48">
+<circle cx="24" cy="27" r="22" fill="url(#ncHalo)"/>
+<path transform="rotate(-20 24 24)" d="M2.5 24a21.5 6.5 0 0 1 43 0" fill="none" stroke="#ffb27a" stroke-opacity=".3" stroke-width="1"/>
+<circle cx="24" cy="24" r="14" fill="url(#ncCore)"/>
+<circle cx="24" cy="24" r="14" fill="none" stroke="url(#ncRim)" stroke-width="3.4" filter="url(#ncBlur)"/>
+<circle cx="24" cy="24" r="14" fill="none" stroke="url(#ncRim)" stroke-width="1.3"/>
+<path d="M20.6 19.6l-4.4 4.4 4.4 4.4M27.4 19.6l4.4 4.4-4.4 4.4" fill="none" stroke="#ff9550" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-20 24 24)"><path d="M45.5 24a21.5 6.5 0 0 1 -43 0" fill="none" stroke="url(#ncOrb)" stroke-width="1.2"/>
+<circle r="1.6" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M45.5 24a21.5 6.5 0 0 1 -43 0a21.5 6.5 0 0 1 43 0"/></circle></g>
+</symbol></defs></svg>
+
 <div id="fly" aria-hidden="true"></div><div id="prog"></div><div class="fx"><div id="cur"></div><div class="cring" id="cring"></div></div><div class="sweep" id="sweep"></div>
 
 <style>
@@ -62,7 +80,7 @@ nav .btn{padding:11px 20px;min-height:44px}
 @media(max-width:820px){nav ul{display:none}}
 </style>
 <nav><div class="wrap"><div class="bar glass">
-  <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i>NeoCode</a>
+  <a class="logo" href="#top"><i><svg class="ncm" viewBox="0 0 48 48" aria-hidden="true"><use href="#ncMark"/></svg></i><b class="wm">NEOCODE</b></a>
   <ul><li><a href="#services">Послуги</a></li><li><a href="#bot">Боти</a></li><li><a href="#steps">Як працюємо</a></li><li><a href="#price">Ціни</a></li><li><a href="#faq">Питання</a></li></ul>
   <a class="btn main" href="#order">Замовити</a>
 </div></div></nav>
@@ -95,7 +113,7 @@ body.io{overflow:hidden}
 </style>
 <div class="intro" id="intro"><div class="stick" id="stick">
   <div class="floor"></div><div class="horizon"></div><div class="beam"></div>
-  <div class="brand" id="brand"><i class="blogo" id="blogo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i><h1 class="name" id="name" aria-label="NeoCode"></h1></div>
+  <div class="brand" id="brand"><i class="blogo" id="blogo"><svg class="ncm" viewBox="0 0 48 48" aria-hidden="true"><use href="#ncMark"/></svg></i><h1 class="name" id="name" aria-label="NeoCode"></h1></div>
   <div id="tiles"></div>
   <button class="skip" id="skip" type="button">Пропустити ⏭</button>
 </div></div>
@@ -132,10 +150,10 @@ body.io{overflow:hidden}
 </style>
 <main class="panel">
 <canvas id="bgfx" aria-hidden="true"></canvas>
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><i class="c3" style="--s:46px;left:47%;top:14%"></i><i class="c3" style="--s:30px;left:4%;bottom:6%;animation-delay:-5s,-2s"></i><div class="wrap">
   <div>
     <h2 class="split" data-g="2">Сайти та Telegram-боти, що приносять замовлення</h2>
-    <p class="lead hx">Робимо яскраві сайти з анімаціями і ботів, які самі приймають заявки, оплати й відповідають клієнтам 24/7. Від ідеї до запуску — під ключ.</p>
+    <p class="lead hx">Створюємо <span class="rot" id="rot"><b>яскраві сайти</b></span> — від ідеї до запуску під ключ. Вони самі приймають заявки, оплати й відповідають клієнтам 24/7.</p>
     <div class="cta hx"><a class="btn main" href="#order">Обговорити проєкт <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost glass" href="#bot">Подивитись бота</a></div>
   </div>
   <div class="orbit hx" aria-hidden="true">
@@ -231,7 +249,7 @@ body.io{overflow:hidden}
 .step h3{font-size:19px;margin-bottom:8px}.step p{color:var(--mute);font-size:15px}
 @media(max-width:820px){.steps{grid-template-columns:1fr;gap:34px;padding-left:76px}.line{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.line i{transform:scaleY(var(--p,0));transform-origin:0 0;height:100%}.step .n{position:absolute;left:-76px;top:-6px;margin:0}}
 </style>
-<section id="steps"><div class="wrap">
+<section id="steps"><i class="c3" style="--s:54px;right:6%;top:40px;animation-delay:-3s,-4s"></i><div class="wrap">
   <h2 class="split" data-g="1">Як ми працюємо</h2>
   <p class="lead rv">Прозоро і швидко: ти завжди знаєш, на якому етапі проєкт.</p>
   <div class="steps" id="stp"><div class="line"><i id="ln"></i></div></div>
@@ -253,7 +271,7 @@ body.io{overflow:hidden}
 .badge{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;box-shadow:var(--glow)}
 .note{color:var(--mute);font-size:13px;margin-top:18px}
 </style>
-<section id="price"><div class="wrap">
+<section id="price"><i class="c3" style="--s:40px;left:3%;top:70px;animation-delay:-8s,-1s"></i><i class="c3" style="--s:26px;right:10%;bottom:60px;animation-delay:-2s,-5s"></i><div class="wrap">
   <h2 class="split" data-g="1">Прозорі ціни</h2>
   <p class="lead rv">Точна вартість залежить від задачі — напиши, і ми порахуємо за 1 день.</p>
   <div class="prices" id="prc"></div>
@@ -350,7 +368,7 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 </style>
 <div class="big" id="big" aria-hidden="true"></div>
-<footer><div class="wrap"><a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i>NeoCode</a><span>Сайти та Telegram-боти під ключ</span><span>© <span id="yr"></span></span></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top"><i><svg class="ncm" viewBox="0 0 48 48" aria-hidden="true"><use href="#ncMark"/></svg></i><b class="wm">NEOCODE</b></a><span>Сайти та Telegram-боти під ключ</span><span>© <span id="yr"></span></span></div></footer>
 </main>
 
 <style>
@@ -434,6 +452,42 @@ footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
 @keyframes npulse{50%{box-shadow:0 0 30px #ff6b1acc,0 0 80px #ff6b1a55}}
 .marq{transition:transform .25s}
 </style>
+<style>
+.rot{display:inline-grid;vertical-align:bottom;perspective:500px;color:var(--or2);font-weight:700}
+.rot b{grid-area:1/1;white-space:nowrap;transform-origin:50% 50% -.5em;transition:transform .7s var(--ease),opacity .7s}
+.rot b.out{transform:translateY(-60%) rotateX(90deg);opacity:0}
+.rot b.inn{transform:translateY(60%) rotateX(-90deg);opacity:0}
+.grid4 .card.rv{transform:perspective(900px) rotateX(42deg) translateY(70px) scale(.92);transform-origin:50% 100%}
+.prices .pr.rv{transform:perspective(900px) rotateY(-28deg) translateY(50px)}
+.grid4 .card.rv.in,.prices .pr.rv.in{transform:none}
+.pw{transition:transform .4s var(--ease)}
+.big span{cursor:default}
+.big span.jump{animation:jump .7s var(--ease);background-image:linear-gradient(180deg,#ffd2a8,#ff6b1a)}
+@keyframes jump{40%{transform:translateY(-16%) scale(1.08);filter:drop-shadow(0 0 24px #ff6b1a)}}
+.mlogo{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 18px #ff6b1a99}
+.mlogo svg{width:55%;height:55%}
+.c3{position:absolute;z-index:-1;width:var(--s);height:var(--s);transform-style:preserve-3d;pointer-events:none;animation:c3spin 16s linear infinite,c3float 8s ease-in-out infinite}
+.c3 i{position:absolute;inset:0;border:1px solid #ff8a3d77;background:linear-gradient(135deg,#ff6b1a30,#ffffff06);box-shadow:inset 0 0 calc(var(--s)*.4) #ff6b1a33}
+.c3 i:nth-child(1){transform:translateZ(calc(var(--s)/2))}.c3 i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.c3 i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.c3 i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.c3 i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.c3 i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes c3spin{to{transform:rotateX(360deg) rotateY(720deg)}}
+@keyframes c3float{50%{translate:0 -26px}}
+.hero h2{transition:transform .5s var(--ease);transform-style:preserve-3d}
+
+/* ---- new eclipse logo ---- */
+.logo i{background:none;box-shadow:none;border-radius:0;width:42px;height:42px;margin:-4px 0;overflow:visible;transition:transform .6s cubic-bezier(.3,1.6,.5,1),filter .4s}
+.logo:hover i{transform:scale(1.12) rotate(-8deg);filter:drop-shadow(0 0 10px #ff6b1a)}
+.logo i .ncm{width:100%;height:100%;display:block;overflow:visible}
+.logo .wm{font:500 15px Unbounded,sans-serif;letter-spacing:.32em;margin-right:-.32em;background:linear-gradient(180deg,#fff 35%,#ffc49a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blogo{background:none!important;border-radius:50%!important;box-shadow:none!important;width:1.15em!important;height:1.15em!important;filter:drop-shadow(0 0 24px #ff6b1a88)}
+.blogo.big{filter:drop-shadow(0 0 40px #ff6b1a) drop-shadow(0 0 90px #ff6b1a88)}
+.blogo svg,.blogo .ncm{width:100%!important;height:100%!important;overflow:visible}
+.blogo::after{border-radius:50%!important}
+.mlogo{background:none!important;box-shadow:none!important;border-radius:50%!important;filter:drop-shadow(0 0 8px #ff6b1aaa)}
+.mlogo svg{width:100%!important;height:100%!important;overflow:visible}
+@media(max-width:600px){.logo .wm{font-size:13px;letter-spacing:.24em;margin-right:-.24em}.logo i{width:36px;height:36px}}
+</style>
 <script>
 {
 const NAME='NeoCode';
@@ -482,7 +536,7 @@ $('stp').innerHTML+=stp.map(([h,p],i)=>`<div class="step rv" style="transition-d
 const steps=[...document.querySelectorAll('.step')];
 
 const prc=[['Старт','від 250 ₴','Лендінг або простий бот',['1 сторінка або бот-візитка','Адаптив під телефон','Форма заявок','Запуск за 5–7 днів'],0],['Бізнес','від 750 ₴','Сайт + Telegram-бот',['Сайт до 5 сторінок з анімаціями','Бот з каталогом і заявками','Онлайн-оплата','Сповіщення в Telegram','Місяць підтримки'],1],['Магазин','від 1 000 ₴','Повна система продажів',['Інтернет-магазин','Бот-магазин','Адмін-панель','Інтеграція з CRM / таблицями','3 місяці підтримки'],0]];
-$('prc').innerHTML=prc.map(([h,v,s,l,hot],i)=>`<div class="pr glass rv${hot?' hot':''}" style="transition-delay:${i*.12}s">${hot?'<span class="badge">Найпопулярніше</span>':''}<h3>${h}</h3><div class="v"><span style="white-space:nowrap">${v.replace(/ /g,'\u00a0')}</span><br><small>${s}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${hot?'main':'ghost glass'}" href="#order" data-p="${h}">Обрати</a></div>`).join('');
+$('prc').innerHTML=prc.map(([h,v,s,l,hot],i)=>`<div class="pr glass rv${hot?' hot':''}" style="transition-delay:${i*.12}s">${hot?'<span class="badge">Найпопулярніше</span>':''}<h3>${h}</h3><div class="v"><span style="white-space:nowrap">від&nbsp;<span class="cnt" data-n="${v.replace(/\D/g,'')}">${v.replace(/^від /,'').replace(/ ₴$/,'').replace(/ /g,'\u00a0')}</span>&nbsp;₴</span><br><small>${s}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${hot?'main':'ghost glass'}" href="#order" data-p="${h}">Обрати</a></div>`).join('');
 
 const fq=[['Скільки часу займає розробка?','Лендінг або простий бот — від 5 днів. Сайт з ботом — 2–3 тижні. Магазин — від 3 тижнів. Точний термін називаємо після обговорення.'],['Чи потрібно мені щось розуміти в програмуванні?','Ні. Ми все налаштуємо і покажемо, як додавати товари, дивитися заявки та керувати ботом.'],['Як відбувається оплата?','Зазвичай 50% передоплати на старті та 50% після запуску.'],['Чи можна змінити щось після запуску?','Так. Ми підтримуємо проєкти після запуску і допомагаємо з доробками.'],['Сайт буде нормально працювати на телефоні?','Так, кожен сайт робимо адаптивним — він гарно виглядає і на телефоні, і на комп’ютері.']];
 $('fq').innerHTML=fq.map(([q,a],i)=>`<details class="fq glass rv" style="transition-delay:${i*.08}s"><summary>${q}</summary><div class="fa"><div><p>${a}</p></div></div></details>`).join('');
@@ -503,7 +557,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
   sb.disabled=false;sb.textContent='Надіслати заявку'}
  $('done').querySelector('b').textContent=sent?'Заявку надіслано! ✓ Ми зв’яжемося з вами найближчим часом.':'Заявку сформовано! Скопіюйте її та надішліть нашому боту в Telegram:';
  $('dt').style.display=$('cp').style.display=sent?'none':'';
- $('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'center'});
+ if(sent&&window.ncRain)ncRain();$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'center'});
  if(sent){e.target.reset();ch.forEach((c,i)=>$('c'+i).checked=false);$('bd').value='Ще не знаю';$('bd').dispatchEvent(new Event('change'))}});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('dt').textContent);$('cp').textContent='Скопійовано ✓'}catch(_){$('cp').textContent='Виділи текст вище'}});
 
@@ -716,6 +770,37 @@ upd();
    const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
    b.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+20}px) scale(.1)`,opacity:0}],{duration:600+Math.random()*400,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>b.remove()}
  });
+}
+
+
+/* ===== ще анімації: слова, лічильники, 3D, дощ логотипів ===== */
+{
+ const $$=q=>[...document.querySelectorAll(q)];
+ // кубики
+ $$('.c3').forEach(c=>c.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>');
+ // слова, що змінюються
+ const rot=document.getElementById('rot'),W=['яскраві сайти','розумних ботів','інтернет-магазини','лендінги з анімацією','сайт + бот разом'];let wi=0;
+ if(!rm)setInterval(()=>{if(document.hidden)return;wi=(wi+1)%W.length;const old=rot.lastElementChild,nb=document.createElement('b');nb.textContent=W[wi];nb.className='inn';rot.appendChild(nb);void nb.offsetWidth;nb.className='';old.classList.add('out');setTimeout(()=>old.remove(),700)},2600);
+ // лічильники цін
+ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+ const cob=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cob.unobserve(x.target);const el=x.target,to=+el.dataset.n,t0=performance.now(),d=1400;
+  if(rm)return;const st=now=>{const t=Math.min((now-t0)/d,1),e=1-(1-t)**4;el.textContent=fmt(Math.round(to*e));if(t<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
+ $$('.cnt').forEach(c=>{c.textContent='0';cob.observe(c)});
+ // 3D нахил телефона і заголовка
+ const pw=document.querySelector('.pw'),bot=document.getElementById('bot'),h2=document.querySelector('.hero h2');
+ if(fine&&!rm){
+  bot.addEventListener('pointermove',e=>{if(!pw.classList.contains('in'))return;const r=pw.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;pw.style.transform=`perspective(1000px) rotateY(${dx*18}deg) rotateX(${-dy*12}deg)`});
+  bot.addEventListener('pointerleave',()=>pw.style.transform='');
+  addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;h2.style.transform=`perspective(900px) rotateY(${dx*8}deg) rotateX(${-dy*6}deg)`},{passive:true});
+ }
+ // хвиля літер у футері
+ $$('.big span').forEach(sp=>{sp.addEventListener('pointerenter',()=>{sp.classList.remove('jump');void sp.offsetWidth;sp.classList.add('jump')});sp.addEventListener('animationend',()=>sp.classList.remove('jump'))});
+ // дощ логотипів
+ const fly=document.getElementById('fly'),LG='<svg class="ncm" viewBox="0 0 48 48" aria-hidden="true"><use href="#ncMark"/></svg>';
+ window.ncRain=()=>{if(rm)return;for(let i=0;i<28;i++){const m=document.createElement('div');m.className='mlogo';m.innerHTML=LG;fly.appendChild(m);
+  const x=Math.random()*innerWidth,dx=(Math.random()-.5)*200,sc=.6+Math.random()*.8,r=(Math.random()-.5)*720,dur=1800+Math.random()*1800;
+  m.animate([{transform:`translate(${x}px,-60px) rotate(0) scale(${sc})`,opacity:0},{opacity:1,offset:.1},{transform:`translate(${x+dx}px,${innerHeight+60}px) rotate(${r}deg) scale(${sc})`,opacity:.9}],{duration:dur,delay:Math.random()*700,easing:'cubic-bezier(.45,0,.75,.6)',fill:'both'}).onfinish=()=>m.remove()}};
+ $$('.logo').forEach(l=>l.addEventListener('click',()=>ncRain()));
 }
 
 }
