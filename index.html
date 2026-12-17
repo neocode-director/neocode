@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060608">
 <title>NeoCode — сайти та Telegram-боти</title>
 <meta name="claude:search" content="Односторінковий сайт студії, що робить сайти та Telegram-боти під ключ. Починається з великої назви, яка стирається при прокрутці, після чого нова сторінка наїжджає на стару. Темний фон з помаранчевим світінням, сіткою та скляними плитками, демо чат-бота, послуги, етапи, ціни, питання і форма замовлення. Схоже на лендінг веб-агенції.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +11,10 @@
 <style>
 :root{color-scheme:dark;--bg:#060608;--bg2:#0e0e12;--line:#ffffff14;--ink:#f6f2ec;--mute:#9d978f;--or:#ff6b1a;--or2:#ffb27a;--or3:#ff3d00;--grad:linear-gradient(135deg,#ffb27a,#ff6b1a 45%,#ff3d00);--glow:0 0 30px #ff6b1a88,0 0 80px #ff6b1a33;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:90px;overflow-x:clip;-webkit-text-size-adjust:100%}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+@media (hover:none),(pointer:coarse){.fx{display:none}}
+a,button,summary,label{-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
 h2{font-size:clamp(30px,4.6vw,54px);margin-bottom:16px}
@@ -42,7 +46,7 @@ section{padding:110px 0;position:relative}
 </style>
 </head>
 <body class="pre">
-<div id="cur"></div><div class="sweep" id="sweep"></div>
+<div class="fx"><div id="cur"></div></div><div class="sweep" id="sweep"></div>
 
 <style>
 nav{position:fixed;top:14px;left:0;right:0;z-index:50;transition:opacity .6s,transform .6s var(--ease)}
@@ -129,8 +133,8 @@ nav .btn{padding:11px 20px;min-height:44px}
     <div class="ring r2" id="r2"></div>
     <div class="ring r1" id="r1"></div>
     <div class="core"></div>
-    <div class="tag glass" style="left:-2%;top:14%">✓ Нова заявка <em>+1</em></div>
-    <div class="tag glass" style="right:-2%;bottom:12%;animation-delay:-2.5s">Бот онлайн <em>24/7</em></div>
+    <div class="tag glass t1" style="left:-2%;top:14%">✓ Нова заявка <em>+1</em></div>
+    <div class="tag glass t2" style="right:-2%;bottom:12%;animation-delay:-2.5s">Бот онлайн <em>24/7</em></div>
   </div>
 </div></header>
 
@@ -202,6 +206,7 @@ nav .btn{padding:11px 20px;min-height:44px}
     <h2 class="split" data-g="2">Бот, який продає замість тебе</h2>
     <p class="lead rv">Telegram-бот приймає замовлення, показує каталог, бере оплату і надсилає тобі сповіщення. Ось як це бачить клієнт.</p>
     <div class="feat" id="feat"></div>
+    <div class="cta rv" style="margin-top:26px"><a class="btn main" href="https://t.me/neocode26_bot">Спробувати нашого бота <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.1 13.5 2.6 12c-1-.3-1-1 .2-1.5l17.7-6.8c.8-.3 1.6.2 1.4 1.6z"/></svg></a></div>
   </div>
   <div class="rv pw"><div class="phone"><div class="scr">
     <div class="top"><i>N</i><div><b>Shop Bot</b><small>бот</small></div></div>
@@ -311,10 +316,9 @@ textarea{min-height:110px;resize:vertical}
     <h2 class="split" data-g="2">Розкажи про свій проєкт</h2>
     <p class="lead">Заповни форму — ми відповімо протягом години в робочий час і запропонуємо рішення та ціну.</p>
     <div class="contacts">
-      <a class="glass" href="https://t.me/your_username"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ff8a3d"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.1 13.5 2.6 12c-1-.3-1-1 .2-1.5l17.7-6.8c.8-.3 1.6.2 1.4 1.6z"/></svg>Telegram: @your_username</a>
+      <a class="glass" href="https://t.me/neocode26_bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ff8a3d"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.1 13.5 2.6 12c-1-.3-1-1 .2-1.5l17.7-6.8c.8-.3 1.6.2 1.4 1.6z"/></svg>Telegram-бот: @neocode26_bot</a>
       <a class="glass" href="mailto:director.neocode@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>director.neocode@gmail.com</a>
     </div>
-    <p class="note">Telegram — приклад, заміни на свій.</p>
   </div>
   <form id="f">
     <label>Ім'я<input id="nm" required placeholder="Олена"></label>
@@ -327,7 +331,7 @@ textarea{min-height:110px;resize:vertical}
       </div></div>
     <label class="full">Коротко про задачу<textarea id="ms" placeholder="Наприклад: магазин квітів, потрібен сайт з каталогом і бот для прийому замовлень"></textarea></label>
     <button class="btn main full" type="submit" style="justify-content:center">Надіслати заявку</button>
-    <div id="done" class="glass full"><b>Заявку сформовано!</b><pre id="dt"></pre><div class="cta"><button class="btn main" type="button" id="cp">Скопіювати</button><a class="btn ghost glass" href="https://t.me/your_username">Відкрити Telegram</a></div></div>
+    <div id="done" class="glass full"><b>Заявку сформовано!</b><pre id="dt"></pre><div class="cta"><button class="btn main" type="button" id="cp">Скопіювати</button><a class="btn ghost glass" href="https://t.me/neocode26_bot">Відкрити Telegram</a></div></div>
   </form>
 </div></div></section>
 
@@ -342,6 +346,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <footer><div class="wrap"><a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i>NeoCode</a><span>Сайти та Telegram-боти під ключ</span><span>© <span id="yr"></span></span></div></footer>
 </main>
 
+<style>
+#tiles{position:absolute;inset:0;pointer-events:none}
+.tile{left:var(--x);top:var(--y)}
+@media(max-width:600px){
+section{padding:76px 0}
+h2{font-size:clamp(28px,8.6vw,40px)}
+nav{top:10px}nav .bar{padding:6px 6px 6px 14px;gap:10px}.logo{font-size:16px;gap:8px}.logo i{width:28px;height:28px;border-radius:9px}nav .btn{padding:10px 16px;font-size:15px}
+.name{font-size:19.5vw;margin-top:-6vh}
+.tile{left:var(--mx);top:var(--my);width:46px;border-radius:14px;font-size:18px}
+.hero{min-height:0;padding:112px 0 56px}
+.hero h2{font-size:clamp(34px,10vw,46px)}
+.hero .wrap{gap:28px}
+.pill{margin-bottom:18px;font-size:13px}
+.cta .btn{flex:1 1 100%;justify-content:center}
+.orbit{max-width:320px}
+.node{width:44px;height:44px;margin:-22px;border-radius:14px}.node svg{width:20px;height:20px}
+.tag{font-size:12px;padding:8px 11px;border-radius:12px}
+.t1{left:0!important;top:0!important}.t2{right:0!important;bottom:1%!important}
+.marq{padding:18px 0}
+.grid4,.prices{margin-top:34px;gap:14px}
+.card{padding:26px 22px}
+.phone{max-width:330px;border-radius:40px}.scr{height:500px;border-radius:30px}
+#bot .wrap{gap:40px}
+.steps{margin-top:44px}
+.pr{padding:28px 22px;border-radius:24px}
+summary{font-size:16px;padding:18px 54px 18px 18px}.fq p{padding:0 18px 18px}
+#order .box{border-radius:28px;padding:24px 18px}
+.contacts a{font-size:15px;padding:13px 14px;overflow-wrap:anywhere}
+.big{font-size:20vw;padding-top:30px}
+footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
 <script>
 {
 const NAME='NeoCode';
@@ -363,8 +399,8 @@ const I={
 const nm=$('name');
 nm.innerHTML=[...NAME].map((c,i)=>`<span style="animation-delay:${.35+i*.07}s">${c}</span>`).join('')+'<b class="caret"></b>';
 const ls=[...nm.querySelectorAll('span')];
-const tl=[['tg',8,18,-8,0],['A',16,62,6,1],['code',80,14,8,0],['bolt',86,58,-6,1],['cart',28,80,-4,0],['M',70,82,10,0],['AI',4,40,4,0],['chart',92,34,-10,0]];
-$('tiles').innerHTML=tl.map(([k,x,y,r,hot],i)=>`<div class="tile glass${hot?' hot':''}" style="left:${x}%;top:${y}%;--r:${r}deg;rotate:${r}deg;animation-delay:${-i*.8}s,${.8+i*.08}s" data-d="${(i%3+1)*.6}">${I[k]||k}</div>`).join('');
+const tl=[['tg',8,18,-8,0,8,15],['A',16,62,6,1,12,64],['code',80,14,8,0,76,11],['bolt',86,58,-6,1,80,60],['cart',28,80,-4,0,26,80],['M',70,82,10,0,66,83],['AI',4,40,4,0,40,24],['chart',92,34,-10,0,84,26]];
+$('tiles').innerHTML=tl.map(([k,x,y,r,hot,mx,my],i)=>`<div class="tile glass${hot?' hot':''}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--r:${r}deg;rotate:${r}deg;animation-delay:${-i*.8}s,${.8+i*.08}s" data-d="${(i%3+1)*.6}">${I[k]||k}</div>`).join('');
 const tiles=[...document.querySelectorAll('.tile')];
 
 /* split headings into words */
@@ -409,7 +445,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
  if(SB_URL&&SB_KEY){sb.disabled=true;sb.textContent='Надсилаємо…';
   try{const r=await fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(row)});sent=r.ok}catch(_){}
   sb.disabled=false;sb.textContent='Надіслати заявку'}
- $('done').querySelector('b').textContent=sent?'Заявку надіслано! ✓ Ми зв’яжемося з вами найближчим часом.':'Заявку сформовано! Скопіюйте її та надішліть нам у Telegram:';
+ $('done').querySelector('b').textContent=sent?'Заявку надіслано! ✓ Ми зв’яжемося з вами найближчим часом.':'Заявку сформовано! Скопіюйте її та надішліть нашому боту в Telegram:';
  $('dt').style.display=$('cp').style.display=sent?'none':'';
  $('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'center'});
  if(sent){e.target.reset();ch.forEach((c,i)=>$('c'+i).checked=false);$('bd').value='Ще не знаю';$('bd').dispatchEvent(new Event('change'))}});
@@ -436,13 +472,14 @@ chatObs.observe(chat);
 const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ob.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv,.split:not(.hero .split),.big').forEach(el=>ob.observe(el));
 
-/* card tilt + spotlight */
-document.querySelectorAll('.card').forEach(c=>{
+/* card tilt + spotlight (лише миша) */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine)document.querySelectorAll('.card').forEach(c=>{
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`rotateX(${(.5-y/r.height)*10}deg) rotateY(${(x/r.width-.5)*12}deg) translateY(-6px)`});
  c.addEventListener('pointerleave',()=>c.style.transform='')});
 
 /* magnetic buttons */
-document.querySelectorAll('.btn').forEach(b=>{
+if(fine)document.querySelectorAll('.btn').forEach(b=>{
  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
  b.addEventListener('pointerleave',()=>b.style.transform='')});
 
@@ -453,7 +490,7 @@ const loop=()=>{cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cur.style.left=cx+'px';cur.style
  const dx=(cx/innerWidth-.5),dy=(cy/innerHeight-.5);
  tiles.forEach(t=>{const d=+t.dataset.d;t.style.translate=`${-dx*40*d}px ${-dy*40*d}px`});
  requestAnimationFrame(loop)};
-loop();
+if(fine)loop();
 
 /* smooth anchor scroll + arrival effect */
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
