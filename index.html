@@ -45,7 +45,7 @@ section{padding:110px 0;position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.sw>i{transform:none}}
 </style>
 </head>
-<body class="pre">
+<body class="pre io">
 <div class="fx"><div id="cur"></div></div><div class="sweep" id="sweep"></div>
 
 <style>
@@ -68,8 +68,15 @@ nav .btn{padding:11px 20px;min-height:44px}
 </div></div></nav>
 
 <style>
-.intro{height:300vh;position:relative}
-.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;transform-origin:50% 20%}
+.intro{position:fixed;inset:0;z-index:40;background:var(--bg);transition:opacity .4s}
+body.io{overflow:hidden}
+.intro.done{opacity:0;pointer-events:none}
+.stick{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;transform-origin:50% 20%;transition:transform 1.2s var(--ease),filter 1.2s var(--ease)}
+.stick.away{transform:scale(.86) translateY(-8vh);filter:brightness(.3) blur(6px)}
+.tile{transition:opacity .5s,scale .5s}
+.tiles-out .tile{opacity:0;scale:1.6}
+.skip{position:absolute;right:20px;bottom:22px;z-index:3;padding:10px 16px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0d;color:var(--mute);font:600 13px Manrope,sans-serif;cursor:pointer;min-height:40px}
+.skip:hover{color:var(--ink);border-color:#ff6b1a88}
 .floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:60%;background-image:linear-gradient(#ff6b1a40 1px,transparent 1px),linear-gradient(90deg,#ff6b1a40 1px,transparent 1px);background-size:70px 70px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 0;mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);animation:floor 3s linear infinite}
 @keyframes floor{to{background-position:0 70px}}
 .horizon{position:absolute;left:0;right:0;top:52%;height:2px;background:linear-gradient(90deg,transparent,var(--or2),var(--or),var(--or2),transparent);box-shadow:0 0 30px 6px #ff6b1a88,0 0 160px 40px #ff6b1a44;animation:hz 4s ease-in-out infinite}
@@ -90,10 +97,12 @@ nav .btn{padding:11px 20px;min-height:44px}
   <div class="floor"></div><div class="horizon"></div><div class="beam"></div>
   <h1 class="name" id="name" aria-label="NeoCode"></h1>
   <div id="tiles"></div>
+  <button class="skip" id="skip" type="button">Пропустити ⏭</button>
 </div></div>
 
 <style>
-.panel{position:relative;z-index:2;margin-top:-100vh;background:var(--bg);border-radius:48px 48px 0 0;box-shadow:0 -30px 90px #000,0 -1px 0 #ff6b1a88}
+.panel{position:relative;z-index:41;transition:transform 1.2s var(--ease);background:var(--bg);border-radius:48px 48px 0 0;box-shadow:0 -30px 90px #000,0 -1px 0 #ff6b1a88}
+.io .panel{transform:translateY(105vh)}
 .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(#000,transparent 900px);-webkit-mask-image:linear-gradient(#000,transparent 900px)}
 .hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-10%;top:-10%;width:70%;aspect-ratio:1;background:radial-gradient(circle,#ff6b1a2e,transparent 60%);pointer-events:none}
@@ -526,21 +535,34 @@ ddb.addEventListener('keydown',e=>{const o=dd.classList.contains('open');
 document.addEventListener('click',e=>{if(!dd.contains(e.target))openDD(false)});
 bd.addEventListener('change',sync);sync();
 
-/* scroll scene */
-const stick=$('stick'),hero=document.querySelector('.hero'),hsplit=hero.querySelector('.split'),stepsEl=$('stp'),ln=$('ln');
+/* intro: програється сам, без прокрутки */
+const stick=$('stick'),hero=document.querySelector('.hero'),hsplit=hero.querySelector('.split'),stepsEl=$('stp'),ln=$('ln'),intro=$('intro');
+let skipped=false,wake=null;
+const wait=ms=>skipped?Promise.resolve():new Promise(r=>{const t=setTimeout(r,ms);wake=()=>{clearTimeout(t);r()}});
+const skip=()=>{if(skipped)return;skipped=true;wake&&wake()};
+const showHero=()=>{hero.classList.add('in');hsplit.classList.add('in')};
+const finish=()=>{intro.classList.add('done');document.body.classList.remove('io','pre');setTimeout(()=>intro.remove(),450)};
+(async()=>{
+ scrollTo(0,0);
+ if(rm||location.hash)skipped=true;
+ ['wheel','touchstart','keydown'].forEach(x=>addEventListener(x,skip,{passive:true,once:true}));
+ $('skip').addEventListener('click',skip);
+ await wait(3000);
+ for(let i=ls.length-1;i>=0;i--){ls[i].classList.add('gone');if(i===ls.length-2)$('tiles').classList.add('tiles-out');await wait(140)}
+ if(skipped){ls.forEach(l=>l.classList.add('gone'));$('tiles').classList.add('tiles-out')}
+ await wait(450);
+ stick.classList.add('away');
+ document.body.classList.remove('io');
+ setTimeout(showHero,skipped?0:550);
+ await wait(1250);
+ finish();
+ if(skipped)showHero();
+})();
+
+/* лінія етапів роботи */
 let tick=false;
 const upd=()=>{tick=false;
- const vh=innerHeight,y=scrollY;
- const p=Math.min(Math.max(y/(vh*.85),0),1);
- const keep=Math.ceil(ls.length*(1-p));
- ls.forEach((l,i)=>l.classList.toggle('gone',i>=keep));
- tiles.forEach((t,i)=>{t.style.opacity=1-p;t.style.scale=1+p*.6});
- const q=Math.min(Math.max((y-vh)/vh,0),1);
- stick.style.transform=`scale(${1-q*.14}) translateY(${-q*8}vh)`;
- stick.style.filter=`brightness(${1-q*.7}) blur(${q*6}px)`;
- const on=q>.5;hero.classList.toggle('in',on);hsplit.classList.toggle('in',on);
- document.body.classList.toggle('pre',q<.95);
- const r=stepsEl.getBoundingClientRect(),sp=Math.min(Math.max((vh*.75-r.top)/(r.height+vh*.2),0),1);
+ const vh=innerHeight,r=stepsEl.getBoundingClientRect(),sp=Math.min(Math.max((vh*.75-r.top)/(r.height+vh*.2),0),1);
  ln.style.setProperty('--p',sp);steps.forEach((s,i)=>s.classList.toggle('on',sp>=i/steps.length+.02));
 };
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
